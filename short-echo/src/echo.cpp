@@ -3,6 +3,7 @@
 #include "hearing.h"
 #include "penalty.h"
 #include "sequence.h"
+#include "focus.h"
 
 namespace echo {
 constexpr U32 Build=1794606036;
@@ -10,13 +11,16 @@ constexpr U32 Mission=0x098F84A8, Activity=0x09E40E38; // 1.0.2.1, Kerosene weat
 enum Mode : U32 { Escalate, TurnOnly, Preview, Observe, Off };
 enum Order : U32 { Nothing, Look, Search };
 struct Options {
-    U32 enabled, mode, single, repeat, debug, fall, checks, sites, radioTest, damage, missions;
+    U32 enabled, mode, single, repeat, debug, fall, checks, sites, radioTest, damage, missions, hideFocus;
     bool install() {
         auto& cfg=host->config;
         enabled=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("enabled"),PENGVIN_UTF8_LIT("Enabled"),
-            PENGVIN_UTF8_LIT("Enable reactions, weapon penalties and logging. Changes take effect in game."),true,nullptr,0);
+            PENGVIN_UTF8_LIT("Enable Focus changes, reactions, weapon penalties and logging."),true,nullptr,0);
         missions=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("story_missions"),PENGVIN_UTF8_LIT("Story missions"),
-            PENGVIN_UTF8_LIT("Apply this mod during missions and flagged activities. Turn off before a scripted stealth section to suspend reactions and damage penalties."),
+            PENGVIN_UTF8_LIT("Apply this mod during missions and flagged activities. Turn off before a scripted stealth section to suspend all changes."),
+            true,nullptr,0);
+        hideFocus=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("hide_focus_enemies"),PENGVIN_UTF8_LIT("Hide enemy glow in Focus"),
+            PENGVIN_UTF8_LIT("Remove enemy highlights in Focus. Keep slow motion and object highlights. Turn off to restore the original view."),
             true,nullptr,0);
         damage=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("damage_penalty"),PENGVIN_UTF8_LIT("Suppressor damage -20%"),
             PENGVIN_UTF8_LIT("Reduce damage from your currently equipped suppressed gun by 20%. Other shooters keep their normal damage."),
@@ -45,7 +49,7 @@ struct Options {
             false,nullptr,0);
         debug=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("diagnostics"),PENGVIN_UTF8_LIT("Log shots"),
             PENGVIN_UTF8_LIT("Log shots, check-ins and reaction counts in short-echo.log."),true,nullptr,0);
-        return enabled && missions && mode && single && repeat && debug && fall && checks && sites && radioTest && damage;
+        return enabled && missions && hideFocus && mode && single && repeat && debug && fall && checks && sites && radioTest && damage;
     }
 } options;
 
@@ -262,7 +266,7 @@ void react(Pair me,U32 now,Position at,Rules rules,U32 gun,bool verbose,float fa
     }
     if (!available) {
         if (verbose) log(haveContext?"HearV2 nearby list unavailable":"HearV2 player group or side unavailable");
-        if (rules.mode==Preview) preview(now,"Suppressor Alerts & Guard Check-Ins | Nearby NPCs unavailable");
+        if (rules.mode==Preview) preview(now,"Stealth Rebalance | Nearby NPCs unavailable");
         return;
     }
     unsigned matches=0,turns=0,searches=0,refused=0;
@@ -338,7 +342,7 @@ void react(Pair me,U32 now,Position at,Rules rules,U32 gun,bool verbose,float fa
             crowd.size,matches,turns,searches,refused);
         log(msg);
         if (rules.mode==Preview) {
-            std::snprintf(msg,sizeof msg,"Suppressor Alerts & Guard Check-Ins | %.0f m | %u turn, %u search",
+            std::snprintf(msg,sizeof msg,"Stealth Rebalance | %.0f m | %u turn, %u search",
                 rules.rapid ? std::max(rules.single,rules.repeat) : rules.single,turns,searches);
             preview(now,msg);
         }
@@ -353,16 +357,20 @@ Penalty penalty{};
 void runTick() noexcept {
     auto& cfg=host->config;
     U32 setting=cfg.get_choice(cfg.ctx,options.mode);
-    if (setting>Observe) { penalty.reset();if (state.player.valid()) state={};return; }
+    if (setting>Observe) { focus::enable(false);penalty.reset();if (state.player.valid()) state={};return; }
     bool mission=false;
     if (!allowScene(mission)) {
+        focus::enable(false);
         penalty.reset();
         if (state.observation.size) log("Observe interrupted. No final comparison.");
         if (state.player.valid()) state={};
         return;
     }
     auto me=call(id::Player);
-    if (!me.ok || !me.value.valid() || !ped(id::Exists,me.value).yes()) { penalty.reset();state={}; return; }
+    if (!me.ok || !me.value.valid() || !ped(id::Exists,me.value).yes()) {
+        focus::enable(false);penalty.reset();state={};return;
+    }
+    focus::enable(cfg.get_bool(cfg.ctx,options.hideFocus));
     if (cfg.get_bool(cfg.ctx,options.damage)) penalty.update(me.value);
     else penalty.reset();
     auto firing=ped(id::Shooting,me.value);
@@ -436,7 +444,7 @@ void runTick() noexcept {
     alignas(16) Cell weapon[4]{};
     if (!call(id::Weapon,{me.value.a,me.value.b,ptr(weapon),0,0}).ok || !U32(weapon[0])) {
         if (verbose) log("No current weapon ID.");
-        if (setting==Preview) preview(now,"Suppressor Alerts & Guard Check-Ins | No current weapon ID");
+        if (setting==Preview) preview(now,"Stealth Rebalance | No current weapon ID");
         state.falls={};
         return;
     }
@@ -459,7 +467,7 @@ void runTick() noexcept {
             std::snprintf(msg,sizeof msg,"Skipped gun=%08X (%s).",gun,inv.reason);
             log(msg);
             if (setting==Preview || setting==Observe) {
-                std::snprintf(msg,sizeof msg,"Suppressor Alerts & Guard Check-Ins | Skipped (%s)",inv.reason);
+                std::snprintf(msg,sizeof msg,"Stealth Rebalance | Skipped (%s)",inv.reason);
                 preview(now,msg);
             }
         }
@@ -495,10 +503,12 @@ void runTick() noexcept {
 void tick(uintptr_t,U32 frame,double dt,bool ready) noexcept {
     if (!host->natives.on_script_thread()) return;
     if (!ready) {
+        focus::enable(false);
         if (state.player.valid()) state={};
         return;
     }
     if (!host->config.get_bool(host->config.ctx,options.enabled)) {
+        focus::enable(false);
         penalty.reset();
         if (state.player.valid()) state={};
         if (perf.enabled) stopPerf(0);
@@ -520,12 +530,14 @@ bool pengvin_mod_entry(const pengvin_host_api_t* h,pengvin_mod_callbacks_t* cb) 
     host=h;
     if (h->title_timestamp!=Build || h->title_image_size<=Activity || !h->title_base
         || h->title_base>UINTPTR_MAX-h->title_image_size) {
-        log("Suppressor Alerts & Guard Check-Ins requires the 1.0.2.1 story build. Inactive.");
+        log("Stealth Rebalance requires the 1.0.2.1 story build. Inactive.");
         return false;
     }
     if (!options.install() || !perf.install(h)) { log("Settings registration failed. Inactive."); return false; }
     state={};penalty={};
-    cb->tick=tick;cb->shutdown=stopPerf;
-    log("Suppressor Alerts & Guard Check-Ins 1.0.0 ready. Story missions and player suppressor damage can be changed live.");
+    if (!focus::install()) log("Focus filter unavailable. Keeping original highlights.");
+    cb->tick=tick;
+    cb->shutdown=[](uintptr_t ctx) noexcept {focus::enable(false);stopPerf(ctx);};
+    log("Stealth Rebalance 1.1.0 ready. Focus, story missions and suppressor damage can be changed live.");
     return true;
 }

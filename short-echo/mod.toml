@@ -1,6 +1,6 @@
-name = "Suppressor Alerts & Guard Check-Ins"
-version = "1.0.0"
-description = "Nearby NPCs react to suppressed shots, falls and missed check-ins. Optional 20% damage reduction for fitted suppressors."
+name = "Stealth Rebalance"
+version = "1.1.0"
+description = "Hide enemy highlights in Focus. Guards hear suppressed shots and falls, and check on missing teammates. Optional suppressor damage penalty."
 library = "libshort_echo.so"
 enabled = false
 abi = "1.10"

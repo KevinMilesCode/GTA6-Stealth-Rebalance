@@ -1,10 +1,12 @@
-# Suppressor Alerts & Guard Check-Ins
+# Stealth Rebalance
 
-For GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. The old Short Echo ID, settings and log stay under `short-echo`. No trainer is needed.
+Version 1.1.0 for GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. This updates **Suppressor Alerts & Guard Check-Ins** in place. The folder, settings and log keep the original `short-echo` ID. No trainer is needed.
 
-Open **Pause → Settings → PengVIn → Mods → Suppressor Alerts & Guard Check-Ins**.
+Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**.
 
-**Story missions** starts on. Turn it off before a scripted stealth section to pause the added shot reactions, fall noises, check-ins and damage penalty during missions. Some activities share the game's mission flag and follow the same setting. Free roam remains active. The mod drops pending checks and restores the player's weapon multiplier when you opt out. A guard already alerted can stay alert, so use a checkpoint if necessary. Loading screens, cutscenes and character switches suspend new orders.
+**Hide enemy glow in Focus** starts on. Scan a guarded location and enemies lose their red silhouettes, including through cover. Aim with Focus and the bright bodies and weak points disappear. You still get slow motion and object highlights. Switch it off to restore the original Focus view without changing guard behavior.
+
+**Story missions** starts on. Turn it off before a scripted stealth section to pause the Focus filter, added shot reactions, fall noises, check-ins and damage penalty during missions. Some activities share the game's mission flag and follow the same setting. Free roam remains active. The mod drops pending checks and restores the player's weapon multiplier when you opt out. A guard already alerted can stay alert, so use a checkpoint if necessary. Loading screens, cutscenes and character switches suspend new orders.
 
 **Suppressor damage -20%** is also live. Leave it on to reduce the damage of the suppressed gun in your hands. No restart is needed to change these switches.
 
@@ -46,11 +48,11 @@ These intervals use the gameplay timer. The first call can happen anywhere in th
 - **A teammate spots a body** and the crew goes on high alert immediately, searching where the body was seen. A witness must be within 12 m, facing the fallen person, with a clear view. The check runs about once per second.
 - **High alert** lasts 90 seconds. While on high alert or waiting for a missed reply, a crew member who would normally turn toward a suppressed shot instead investigates it in Escalate mode. These are simulated changes in attention. The game still handles identification and combat. Check-ins add no radio audio.
 
-To see the schedule, open **Pause → Settings → PengVIn → Mods → Suppressor Alerts & Guard Check-Ins**, enable **Guard check-ins** and choose **Response → Preview**. Approach a group in free roam. **On duty** shows the crew type and time until its next check. **Missed reply** shows the retry time. In Preview no tasks are issued. Switch to **Escalate** to enable responses. A mode change resets the schedule.
+To see the schedule, open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**, enable **Guard check-ins** and choose **Response → Preview**. Approach a group in free roam. **On duty** shows the crew type and time until its next check. **Missed reply** shows the retry time. In Preview no tasks are issued. Switch to **Escalate** to enable responses. A mode change resets the schedule.
 
 ## Radio test
 
-Open **Pause → Settings → PengVIn → Mods → Suppressor Alerts & Guard Check-Ins** and turn **Radio test** on. With the default **Guard check-ins** and **Escalate** settings, that's the only switch you need. It starts off and PengVIn saves your choice.
+Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance** and turn **Radio test** on. With the default **Guard check-ins** and **Escalate** settings, that's the only switch you need. It starts off and PengVIn saves your choice.
 
 1. Approach two or more gang members or guards on foot in free roam. **On duty** confirms the mod has seen them standing. The test treats up to 12 recognized NPCs within 60 m of you as one crew, even street gangs, dealers and bank guards. Unrelated groups can get mixed together. If the mod needs more people, try aiming toward the group so it can check the area around your target too.
 2. Take one down. The test checks roughly once per second. If the mod is tracking a fresh collapse, the first test call can wait one scan to give nearby NPCs a chance to hear the landing. **Body fall** shows the number of requests from that sound. Knockouts require two seconds down to miss a call and other sustained falls require five. **Missed reply** shows how many requests went to the nearest available teammate. A teammate already investigating the fall may still be busy.
@@ -66,13 +68,17 @@ This uses no changes to health or game archives. The weapon adjustment also appl
 
 ## Comparing responses
 
-**Escalate** applies the reactions. **Turn only** limits them to turns. **Preview** shows predicted orders and leaves NPCs alone. **Observe base AI** watches nearby NPCs without assigning tasks or check-ins. Turn off the damage penalty too for an unmodified comparison.
+**Escalate** applies the reactions. **Turn only** limits them to turns. **Preview** shows predicted orders and leaves NPCs alone. **Observe base AI** watches nearby NPCs without assigning tasks or check-ins. For an unmodified comparison, also turn off **Suppressor damage -20%** and **Hide enemy glow in Focus**.
+
+At Kingpin Bowling, scan from the counter with the Focus switch off and then on. Look for a guard behind a partition. At the docks, repeat while aiming at a guard near a highlighted vehicle. The vehicle should stay highlighted in both views.
 
 1. Test the first pistol shot with two idle gang members about 10 and 20 m away. Fire away from them and move out of sight. The second shot can reach both of them.
 2. For a fall test turn **Guard check-ins** off. Wait out the quiet period. Use one suppressed pistol shot with an unaware witness 12–15 m from the victim and both over 28 m from you.
 3. For a radio-only comparison set **Body fall (m)** to zero, enable **Guard check-ins** and **Radio test**, then wait for **On duty**. Restore the fall setting and switch off **Radio test** afterward.
 
 ## Limits
+
+- The Focus switch filters the game's red and brightness-only character effects. In aimed Focus, a non-hostile person using the same brightness effect may also lose it. Other colored cues, ordinary awareness indicators, mission markers and manual tagging are separate. If PengVIn cannot validate the expected Focus call, the mod logs a warning and keeps the original highlights.
 
 - The mod recognizes models and affiliations. **Gang site NPCs** includes compound populations such as Kingpin Bowling and Brooks Boatworks. Separate known role lists select check-in crews. A generic private guard at a bank can still qualify. Named story characters, cops, the partner, allies and busy combatants are excluded from new orders.
 - The game chooses which nearby NPCs it returns, whether they can walk to a sound and whether they will finish a task. Scripted routines and combat can take priority. Sound uses straight-line distance. Only body falls use room boundaries.
@@ -81,7 +87,7 @@ This uses no changes to health or game archives. The weapon adjustment also appl
 
 ## Install and remove
 
-With PengVIn and the game closed, extract the ZIP into `~/.local/share/PengVIn/mods/`. Confirm `short-echo/mod.toml` and `short-echo/libshort_echo.so` are together. Enable **Suppressor Alerts & Guard Check-Ins** in the launcher's **Mods** tab. Disable it there and restart for completely stock behavior from this mod. The package contains no saves or automation helpers.
+With PengVIn and the game closed, extract the ZIP into `~/.local/share/PengVIn/mods/`. Confirm `short-echo/mod.toml` and `short-echo/libshort_echo.so` are together. Enable **Stealth Rebalance** in the launcher's **Mods** tab. Disable it there and restart for completely stock behavior from this mod. The package contains no saves or automation helpers.
 
 ## Diagnostics
 
@@ -105,7 +111,7 @@ The C++ source and tests are included. Run `bash src/build.sh test` from an extr
 
 **Performance log** defaults to on. It works independently of shot diagnostics. PengVIn appends `PerfV1` records to `~/.local/share/PengVIn/mods/.pengvin/logs/short-echo.log`. No separate recorder is required. Look for the latest mod startup line, then periodic records about every 10 seconds during play. A normal host shutdown writes a final partial window if needed and a session summary. A forced quit or crash can leave only the periodic records. Switching off the mod or its logging closes the current timing session and writes the totals. Turning it back on starts a new session.
 
-- The mod records its own work in microseconds. `avg_us`, `p95_le_us`, `peak_us` and `over_1ms` give the mean, a histogram upper bound for the 95th percentile, the maximum and the number of callbacks taking over 1 ms. The timing excludes the summary writer. `peak_frame` and `peak_work` identify the slowest callback. Work labels can overlap.
+- The mod records script tick work in microseconds. The separate Focus rendering callback is outside this timer. `avg_us`, `p95_le_us`, `peak_us` and `over_1ms` give the mean, a histogram upper bound for the 95th percentile, the maximum and the number of callbacks taking over 1 ms. The timing excludes the summary writer. `peak_frame` and `peak_work` identify the slowest callback. Work labels can overlap.
 - `calls` counts game-native invocations and `peak_calls` gives the largest count in one callback. They measure work volume. Individual calls can cost different amounts of time.
 - `host_avg_ms`, `host_max_ms` and `host_over_33ms` summarize PengVIn script tick intervals in milliseconds. Gaps over 250 ms are counted separately. Mods running on the same script tick see the same host interval. They include work outside these mods and cannot measure rendered FPS or identify the cause of a hitch.
 - A session line includes the earlier windows. Avoid adding these values together twice. UTC Unix timestamps and frame numbers help align the logs.

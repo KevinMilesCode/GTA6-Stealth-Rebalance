@@ -37,7 +37,7 @@ struct Sim {
     float ago=-1;
     bool fitted=true, wrongSlot=false, noBase=false, stale=false, oversized=false;
     Cell denied=0, lead=Jason, owner=Jason;
-    bool sites=true,enabled=true;
+    bool sites=true,enabled=true,hideFocus=true;
     Cell partner=0;
     string trace,response,radioTrace,fallTrace,damageTrace;
     U32 mode=0,time=1000,first=14,burst=28;
@@ -61,8 +61,16 @@ pengvin_mod_callbacks_t callbacks{};
 pengvin_host_api_t api{};
 constexpr Cell Base=0x140000000, List=0x10000000;
 constexpr Cell Local=11, PlayerB=0xABCDEF123456, NpcB=0xABCDEF789012;
+constexpr Cell EntityPage=0x20000000,MaskPage=0x30000000;
+uint8_t entityKind=3;
+std::array<float,6> mask{};
+pengvin_hook_callback_fn beforeFocus=nullptr;
+const uint64_t* focusGate=nullptr;
 bool readMock(uintptr_t addr,uint8_t* dest,size_t len) {
     if (sim.badMemory) return false;
+    if (addr==EntityPage+0x30) {assert(len==1);*dest=entityKind;return true;}
+    if (addr==MaskPage) {assert(len==sizeof mask);std::memcpy(dest,mask.data(),len);return true;}
+    if (addr==MaskPage+8) return false;
     if (addr==Base+0x098F84A8 || addr==Base+0x09E40E38) {
         assert(len==1);
         *dest=addr==Base+0x098F84A8 ? sim.mission : sim.activity;
@@ -238,6 +246,14 @@ void setup() {
     api.size=sizeof api;api.title_base=Base;api.title_timestamp=1794606036;
     api.title_image_size=0xB06D000;api.abi_version=1;callbacks.size=sizeof callbacks;
     api.memory.read=readMock;
+    api.hooks.stage_call=[](uintptr_t,uintptr_t site,uintptr_t target,pengvin_hook_callback_fn before,
+            pengvin_hook_callback_fn after,uintptr_t user,const uint64_t* gate,bool skippable) {
+        assert(site==Base+0x027FFF1D && target==Base+0x032A86A0);
+        assert(before && !after && !user && gate && !(ptr(gate)%8) && !*gate && !skippable);
+        beforeFocus=before;
+        focusGate=gate;
+        return true;
+    };
     api.natives.invoke=invoke;
     api.natives.on_script_thread=[](){return sim.onThread;};
     api.toast=[](uintptr_t,pengvin_utf8_t msg,U32){sim.notification=str(msg);};
@@ -256,6 +272,7 @@ void setup() {
         if (str(k)=="fall_m"){assert(d==16);return 5;}if (str(k)=="single_m"){assert(d==14);return 2;}assert(d==28);return 3;
     };
     api.config.register_bool=[](uintptr_t,pengvin_utf8_t k,pengvin_utf8_t,pengvin_utf8_t,bool d,pengvin_config_bool_fn,uintptr_t)->U32 {
+        if (str(k)=="hide_focus_enemies") {assert(d);return 13;}
         if (str(k)=="story_missions") {assert(d);return 12;}
         if (str(k)=="damage_penalty") {assert(d);return 11;}
         if (str(k)=="radio_test") {assert(!d);return 10;}
@@ -264,7 +281,7 @@ void setup() {
         if (str(k)=="perf_log") {assert(d);return 7;}
         if (str(k)=="check_ins") {assert(d);return 6;}assert(str(k)=="diagnostics" && d);return 4;};
     api.config.get_choice=[](uintptr_t,U32 i) {assert(i==1);return sim.mode;};
-    api.config.get_bool=[](uintptr_t,U32 i) {if(i==12)return sim.missions;if(i==11)return sim.penalty;if(i==10)return sim.radioTest;if(i==9)return sim.sites;if(i==8)return sim.enabled;if(i==7)return sim.timing;if (i==6)return sim.checks;assert(i==4);return sim.diagnostics;};
+    api.config.get_bool=[](uintptr_t,U32 i) {if(i==13)return sim.hideFocus;if(i==12)return sim.missions;if(i==11)return sim.penalty;if(i==10)return sim.radioTest;if(i==9)return sim.sites;if(i==8)return sim.enabled;if(i==7)return sim.timing;if (i==6)return sim.checks;assert(i==4);return sim.diagnostics;};
     api.config.get_int=[](uintptr_t,U32 i) ->int64_t {if(i==5)return sim.fallRange;assert(i==2 || i==3);return i==2?sim.first:sim.burst;};
 }
 void tick(bool fire=true,U32 dt=0) {sim.fire=fire;sim.time+=dt;callbacks.tick(0,sim.time,0.03,true);}
@@ -274,6 +291,7 @@ void quiet() {tick();assert(sim.orders.empty());}
 }
 
 #include "checkin_tests.h"
+#include "focus_tests.h"
 
 int main() {
     auto* so=dlopen("../libshort_echo.so",RTLD_NOW|RTLD_LOCAL);
@@ -282,7 +300,12 @@ int main() {
     assert(entry);setup();
     assert(!entry(nullptr,&callbacks));api.title_timestamp=0;
     assert(!entry(&api,&callbacks));setup();api.size=12;assert(!entry(&api,&callbacks));setup();
-    assert(entry(&api,&callbacks) && callbacks.tick);
+    api.hooks.stage_call=nullptr;
+    assert(entry(&api,&callbacks) && callbacks.tick && !beforeFocus);
+    reset();tick();assert(sim.orders.size()==1);
+    callbacks.shutdown(0);
+    setup();assert(entry(&api,&callbacks) && callbacks.tick);
+    testFocus();
     reset();sim.onThread=false;quiet();assert(sim.queries==0);
     reset();sim.enabled=false;quiet();assert(sim.queries==0);
     sim.enabled=true;again(250);assert(sim.orders.size()==1);
@@ -365,8 +388,8 @@ int main() {
     reset();sim.people={{20}};sim.first=22;sim.burst=10;tick();again(500);
     assert(sim.orders.size()==2 && sim.orders[1].task==id::Investigate);
     reset();sim.people={{3},{9}};sim.mode=2;quiet();assert(sim.last.find("turn=1 search=1")!=string::npos);
-    assert(sim.notification=="Suppressor Alerts & Guard Check-Ins | 14 m | 1 turn, 1 search");
-    reset();sim.mode=2;sim.fitted=false;sim.time=9500;quiet();assert(sim.notification=="Suppressor Alerts & Guard Check-Ins | Skipped (plain)");
+    assert(sim.notification=="Stealth Rebalance | 14 m | 1 turn, 1 search");
+    reset();sim.mode=2;sim.fitted=false;sim.time=9500;quiet();assert(sim.notification=="Stealth Rebalance | Skipped (plain)");
     reset();sim.people.resize(12);tick();assert(sim.orders.size()==8);
     reset();sim.people={{4}};sim.denied=id::Investigate;tick();assert(sim.orders[0].task==id::Turn);
     std::puts("PASS  progressive 14-84m range, 30-180s memory, non-pistols, movement, swapping, debounce, cooldown, settings, preview, fallback");
