@@ -1,0 +1,17 @@
+# Local builds and archives
+*.so
+*.o
+*.zip
+/build/
+/dist/
+
+# PengVIn settings, logs and local saves
+.pengvin/
+*.log
+/saves/
+/profiles/
+
+# Editor files
+.vscode/
+.idea/
+*~
