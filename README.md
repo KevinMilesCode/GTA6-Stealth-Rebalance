@@ -44,9 +44,9 @@ Close the game and launcher. Download **`short-echo-1.2.2-linux-x86_64.tar.gz`**
 
 ### Upgrading
 
-This replaces **Suppressor Alerts & Guard Check-Ins**. Close the game and use **Update** under **Installed**. For a manual install, move the old `short-echo` folder outside the mods directory as a backup before extracting the new one. Do this before switching from a manual install to Browse, too.
+Close the game and choose **Update** under **Mods → Installed**. For a manual install, move the old `short-echo` folder outside the mods directory as a backup before extracting the new one. Do this before switching from a manual install to Browse, too.
 
-A saved **Hide enemy glow in Focus** switch from 1.1 carries over as **Hidden** (on) or **Original** (off). Select **Visible only** to try the new mode.
+PengVIn keeps your saved settings. To limit enemy highlights to guards you can see, choose **Focus highlights → Visible only**.
 
 ## Suppressors and guard reactions
 

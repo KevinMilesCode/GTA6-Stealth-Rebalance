@@ -1,6 +1,6 @@
 # Stealth Rebalance
 
-Version 1.2.2 for GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. This updates **Suppressor Alerts & Guard Check-Ins** in place. The folder, settings and log keep the original `short-echo` ID. No trainer is needed.
+Version 1.2.2 for GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. No trainer is needed.
 
 Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. **Enabled** starts on once you enable the mod in the launcher. Turn it off here to suspend the mod during play. The mod uses the game's normal controls and adds no hotkeys. It works offline, with no extra mod dependencies. It makes no direct edits to saves. The game can still save the consequences of a fight or a mission. Keep a manual save before experimenting.
 
@@ -12,7 +12,7 @@ Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. **Enable
 | **Original** | The game's usual Focus effects, including silhouettes through cover. |
 | **Hidden** | Removes enemy glow, even in the open. Aiming can still show weak points on visible body parts. |
 
-If PengVIn already saved **Hide enemy glow in Focus** in version 1.1, the upgrade keeps that preference. On becomes **Hidden** and off becomes **Original**. Choose **Visible only** to try the new behavior. Other settings carry over.
+PengVIn keeps your settings across updates. If you see different highlights, check your saved **Focus highlights** choice.
 
 **Story missions** starts on. Turn it off before a scripted stealth section to pause the Focus filter, added shot reactions, fall noises, check-ins and damage penalty during missions. Some activities share the game's mission flag and follow the same setting. Free roam remains active. The mod drops pending checks and restores the player's weapon multiplier when you opt out. A guard already alerted can stay alert, so use a checkpoint if necessary. Loading screens, cutscenes and character switches suspend new orders.
 
