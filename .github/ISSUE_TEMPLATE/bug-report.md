@@ -14,7 +14,7 @@ Include the location, whether you were in a mission, and the steps that trigger 
 ### Setup
 
 - Stealth Rebalance version and installation method (launcher, manual download or local build)
-- GTA VI build and PengVIn version
+- Game build and PengVIn version
 - Linux distribution
 - Relevant mod settings and other mods affecting the same feature
 

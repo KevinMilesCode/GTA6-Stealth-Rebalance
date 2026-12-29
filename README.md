@@ -1,10 +1,10 @@
 # Stealth Rebalance
 
-**GTA VI story mode** · Build 1.0.2.1 · PengVIn ABI 1.10 · Linux x86-64
+**Story mode** · Build 1.0.2.1 · PengVIn ABI 1.10 · Linux x86-64
 
 A guard who never hears your shot can still hear a teammate hit the ground. Even a quiet takedown can lead to a search when that teammate misses a check-in. Meanwhile, Focus only highlights enemies you can see.
 
-**[Install](#install)** · [Releases](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases) · [Suppressors](#suppressors-and-guard-reactions) · [Guard check-ins](#guard-check-ins) · [Settings](#settings) · [Full guide](short-echo/README.md)
+**[Build locally](#build-locally)** · [Install](#install) · [Releases](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases) · [Suppressors](#suppressors-and-guard-reactions) · [Guard check-ins](#guard-check-ins) · [Settings](#settings) · [Full guide](short-echo/README.md)
 
 ## Focus highlights
 
@@ -63,6 +63,8 @@ With **Guard check-ins** on by default, organized crews can notice a missing tea
 You can arrive partway through a shift, so the first call may come sooner. Taking down a guard leaves the clock running. If a teammate reacts to a suppressed shot or a fall, the next check comes within a third of the usual interval.
 
 ## Install
+
+**The 1.2.2 download is still a draft.** You can [build the source](#build-locally) now. The launcher and archive steps below apply once the release is public.
 
 You’ll need PengVIn with ABI 1.10 and Linux x86-64 with glibc 2.38 or newer for the prebuilt download. No trainer, additional mods or custom hotkeys are required.
 

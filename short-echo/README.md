@@ -1,6 +1,6 @@
 # Stealth Rebalance
 
-Version 1.2.2 for GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. No trainer is needed.
+Version 1.2.2 for story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. No trainer is needed.
 
 Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. **Enabled** starts on once you enable the mod in the launcher. Turn it off here to suspend the mod during play. The mod uses the game's normal controls and adds no hotkeys. It works offline, with no extra mod dependencies. It makes no direct edits to saves. The game can still save the consequences of a fight or a mission. Keep a manual save before experimenting.
 
@@ -97,7 +97,7 @@ At Kingpin Bowling, use **Visible only** to scan a guard through the counter ope
 
 ## Install and remove
 
-In **Mods → Browse → Sources**, add the [official GitHub repository](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance) as a source. Choose **Install** in **Browse** and enable **Stealth Rebalance** under **Installed**. Close the game before using **Update**, disabling the mod or choosing **Remove**.
+Once the package is published, open **Mods → Browse → Sources** and add the [official GitHub repository](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance) as a source. Choose **Install** in **Browse** and enable **Stealth Rebalance** under **Installed**. Close the game before using **Update**, disabling the mod or choosing **Remove**.
 
 For a manual install, close PengVIn too. Back up the old `short-echo` folder outside the mods directory, then extract the package into your configured mods directory (normally `~/.local/share/PengVIn/mods/`). Confirm `short-echo/mod.toml` and `short-echo/libshort_echo.so` are together. Enable the mod under **Installed**. To roll back, move the new folder out and restore the backup with its original name. Restart after changing files.
 
