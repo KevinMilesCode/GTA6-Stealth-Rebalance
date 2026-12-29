@@ -20,3 +20,5 @@ All distances, timing and reaction rules are experimental gameplay choices for t
 The additional 106 keys in `src/sites.h` come from the installed Kerosene 0.14.5 Gangs list, filtered to cmp_, g_m_m_ and g_f_m_ model prefixes. Names such as cmp_bowl and cmp_kdock give test fixtures. The game can use other models. The extra population checks and crew inference are experimental. The installed PengVIn route/rush_hour.rs and script_hook.rs use the low byte for native flags. Villain Wear's ambient.rs and Kerosene's game.cpp document the nearby array and persistent character checks.
 
 The Focus filter uses the PengVIn SDK’s staged call API. The local PengVIn source in `pengvin-game/src/planar_mirror.rs` documents the character type check. The six highlight values and the single call site were checked locally against game build 1.0.2.1.
+
+For Visible only, PengVIn's `planar_mirror.rs` documents the 32 m sectors in entity positions. Camera and line checks use the installed PengVIn catalog and ViceHook signatures. Kerosene's `src/weapons.cpp` and NPC Traffic Reactions' `src/game.h` show the aligned shape test outputs and the completed result code.

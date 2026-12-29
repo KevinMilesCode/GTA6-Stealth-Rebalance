@@ -1,6 +1,26 @@
 #pragma once
+#include "focus.h"
+
+void testPreferences() {
+    auto setting=[](const char* contents) {
+        FILE* f=std::tmpfile();
+        assert(f && std::fputs(contents,f)>=0);
+        std::rewind(f);
+        auto mode=focus::legacy(f);
+        std::fclose(f);
+        return mode;
+    };
+    assert(setting("enabled = true\n")==focus::VisibleOnly);
+    assert(setting("hide_focus_enemies = false\n")==focus::Original);
+    assert(setting("  hide_focus_enemies=true # v1.1\n")==focus::Hidden);
+    assert(setting("hide_focus_enemies = unknown\n")==focus::VisibleOnly);
+    assert(setting("hide_focus_enemies=true\nfocus_highlights=1\n")==focus::VisibleOnly);
+    std::puts("PASS  prior Focus preference migration and default");
+}
+
 // Exercise the actual staged callback with a simulated PengVIn gate and reads.
 void testFocus() {
+    testPreferences();
     assert(focusGate && beforeFocus && !*focusGate);
     reset();tick(false);assert(*focusGate);
     auto hidden=[](std::array<float,6> data,uint8_t kind=3,Cell address=MaskPage,Cell entity=EntityPage) {
@@ -22,8 +42,39 @@ void testFocus() {
     assert(!hidden({}) && !hidden({.8f}) && !hidden({.75f,0,.35f,0,0,.1f}));
     assert(!hidden(red,3,0) && !hidden(red,3,MaskPage+8));
     assert(!hidden(red,3,MaskPage,0) && !hidden(red,3,MaskPage,UINTPTR_MAX));
-    sim.hideFocus=false;tick(false);assert(!hidden(red));
-    sim.hideFocus=true;sim.mission=true;tick(false);assert(hidden(red));
+    assert(sim.probes==0);
+    tick(false);assert(sim.probes==1 && !hidden(red) && !hidden({.75f}));
+    tick(false); // consume the visible request
+    auto afterVisible=sim.probes;
+    tick(false);tick(false);
+    assert(sim.probes==afterVisible && !hidden(red)); // gap between draw passes
+    sim.obstructed=true;tick(false);assert(hidden(red) && hidden({.75f}));
+    sim.obstructed=false;sim.headOnly=true;tick(false);assert(!hidden(red) && !hidden({.75f}));
+    // A guard moves behind a wall, then steps back into the open.
+    sim.obstructed=true;
+    for (int i=0;i<6;++i) {tick(false);assert(hidden(red));}
+    sim.obstructed=false;sim.headOnly=false;
+    tick(false);assert(!hidden(red) && !hidden({.75f}));
+    sim.noHit=true;tick(false);assert(hidden(red)); // a miss into the air
+    sim.noHit=false;sim.hitOther=true;sim.people.push_back(Npc{4});
+    tick(false);assert(hidden(red)); // another NPC in front
+    sim.hitOther=false;sim.denied=0xAEF704E212175383ULL;tick(false);assert(hidden(red));
+    sim.denied=0;sim.onScreen=false;
+    auto rays=sim.probes;
+    tick(false);assert(hidden(red) && sim.probes==rays);
+    sim.onScreen=true;tick(false);assert(!hidden(red));
+    sim.origin={};tick(false);assert(hidden(red));
+    reset();tick(false);
+    for (int i=0;i<80;++i) assert(hidden(red,3,MaskPage,EntityPage+256*i));
+    tick(false);assert(sim.probes==8);
+    for (int i=0;i<8;++i) tick(false);
+    assert(sim.probes==8); // no pending submissions outside Focus
+    assert(hidden(red)); // no stale result after leaving Focus
+    sim.glow=1;tick(false);assert(!hidden(red) && !hidden({.75f}) && !*focusGate);
+    sim.glow=2;tick(false);assert(hidden(red) && hidden({.75f}));
+    tick(false);assert(sim.probes==8);
+    sim.glow=0;sim.mission=true;tick(false);assert(hidden(red));
+    tick(false);assert(!hidden(red));
     sim.missions=false;tick(false);assert(!hidden(red));
     sim.mission=false;sim.activity=true;tick(false);assert(!hidden(red));
     sim.activity=false;tick(false);assert(hidden(red));
@@ -35,5 +86,5 @@ void testFocus() {
     sim.denied=0;tick(false);assert(*focusGate);
     reset();assert(!*focusGate);
     tick(false);callbacks.shutdown(0);assert(!*focusGate);
-    std::puts("PASS  Focus scan and aim, preserved colors and objects, switches, mission flags, unavailable hook and invalid reads");
+    std::puts("PASS  Focus from the camera, partial exposure, walls, reacquisition, aimed brightness, per-tick limit, modes, mission flags and invalid reads");
 }

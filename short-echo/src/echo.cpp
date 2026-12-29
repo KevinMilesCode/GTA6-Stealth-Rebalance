@@ -11,7 +11,7 @@ constexpr U32 Mission=0x098F84A8, Activity=0x09E40E38; // 1.0.2.1, Kerosene weat
 enum Mode : U32 { Escalate, TurnOnly, Preview, Observe, Off };
 enum Order : U32 { Nothing, Look, Search };
 struct Options {
-    U32 enabled, mode, single, repeat, debug, fall, checks, sites, radioTest, damage, missions, hideFocus;
+    U32 enabled, mode, single, repeat, debug, fall, checks, sites, radioTest, damage, missions, focusMode;
     bool install() {
         auto& cfg=host->config;
         enabled=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("enabled"),PENGVIN_UTF8_LIT("Enabled"),
@@ -19,9 +19,11 @@ struct Options {
         missions=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("story_missions"),PENGVIN_UTF8_LIT("Story missions"),
             PENGVIN_UTF8_LIT("Apply this mod during missions and flagged activities. Turn off before a scripted stealth section to suspend all changes."),
             true,nullptr,0);
-        hideFocus=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("hide_focus_enemies"),PENGVIN_UTF8_LIT("Hide enemy glow in Focus"),
-            PENGVIN_UTF8_LIT("Remove enemy highlights in Focus. Keep slow motion and object highlights. Turn off to restore the original view."),
-            true,nullptr,0);
+        const pengvin_utf8_t glow[]={PENGVIN_UTF8_LIT("Visible only"),PENGVIN_UTF8_LIT("Original"),
+            PENGVIN_UTF8_LIT("Hidden")};
+        focusMode=cfg.register_choice(cfg.ctx,PENGVIN_UTF8_LIT("focus_highlights"),PENGVIN_UTF8_LIT("Focus highlights"),
+            PENGVIN_UTF8_LIT("Visible only allows glow on exposed or partly visible enemies. Original keeps normal Focus. Hidden removes enemy glow. Aiming can still mark visible body parts."),
+            glow,std::size(glow),focus::initial(host->mod_dir),nullptr,0);
         damage=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("damage_penalty"),PENGVIN_UTF8_LIT("Suppressor damage -20%"),
             PENGVIN_UTF8_LIT("Reduce damage from your currently equipped suppressed gun by 20%. Other shooters keep their normal damage."),
             true,nullptr,0);
@@ -49,7 +51,7 @@ struct Options {
             false,nullptr,0);
         debug=cfg.register_bool(cfg.ctx,PENGVIN_UTF8_LIT("diagnostics"),PENGVIN_UTF8_LIT("Log shots"),
             PENGVIN_UTF8_LIT("Log shots, check-ins and reaction counts in short-echo.log."),true,nullptr,0);
-        return enabled && missions && hideFocus && mode && single && repeat && debug && fall && checks && sites && radioTest && damage;
+        return enabled && missions && focusMode && mode && single && repeat && debug && fall && checks && sites && radioTest && damage;
     }
 } options;
 
@@ -357,10 +359,10 @@ Penalty penalty{};
 void runTick() noexcept {
     auto& cfg=host->config;
     U32 setting=cfg.get_choice(cfg.ctx,options.mode);
-    if (setting>Observe) { focus::enable(false);penalty.reset();if (state.player.valid()) state={};return; }
+    if (setting>Observe) { focus::stop();penalty.reset();if (state.player.valid()) state={};return; }
     bool mission=false;
     if (!allowScene(mission)) {
-        focus::enable(false);
+        focus::stop();
         penalty.reset();
         if (state.observation.size) log("Observe interrupted. No final comparison.");
         if (state.player.valid()) state={};
@@ -368,9 +370,9 @@ void runTick() noexcept {
     }
     auto me=call(id::Player);
     if (!me.ok || !me.value.valid() || !ped(id::Exists,me.value).yes()) {
-        focus::enable(false);penalty.reset();state={};return;
+        focus::stop();penalty.reset();state={};return;
     }
-    focus::enable(cfg.get_bool(cfg.ctx,options.hideFocus));
+    focus::update(cfg.get_choice(cfg.ctx,options.focusMode),me.value);
     if (cfg.get_bool(cfg.ctx,options.damage)) penalty.update(me.value);
     else penalty.reset();
     auto firing=ped(id::Shooting,me.value);
@@ -503,12 +505,12 @@ void runTick() noexcept {
 void tick(uintptr_t,U32 frame,double dt,bool ready) noexcept {
     if (!host->natives.on_script_thread()) return;
     if (!ready) {
-        focus::enable(false);
+        focus::stop();
         if (state.player.valid()) state={};
         return;
     }
     if (!host->config.get_bool(host->config.ctx,options.enabled)) {
-        focus::enable(false);
+        focus::stop();
         penalty.reset();
         if (state.player.valid()) state={};
         if (perf.enabled) stopPerf(0);
@@ -537,7 +539,7 @@ bool pengvin_mod_entry(const pengvin_host_api_t* h,pengvin_mod_callbacks_t* cb) 
     state={};penalty={};
     if (!focus::install()) log("Focus filter unavailable. Keeping original highlights.");
     cb->tick=tick;
-    cb->shutdown=[](uintptr_t ctx) noexcept {focus::enable(false);stopPerf(ctx);};
-    log("Stealth Rebalance 1.1.0 ready. Focus, story missions and suppressor damage can be changed live.");
+    cb->shutdown=[](uintptr_t ctx) noexcept {focus::stop();stopPerf(ctx);};
+    log("Stealth Rebalance 1.2.1 ready. Focus, story missions and suppressor damage can be changed live.");
     return true;
 }

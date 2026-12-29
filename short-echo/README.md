@@ -1,10 +1,18 @@
 # Stealth Rebalance
 
-Version 1.1.0 for GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. This updates **Suppressor Alerts & Guard Check-Ins** in place. The folder, settings and log keep the original `short-echo` ID. No trainer is needed.
+Version 1.2.1 for GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. This updates **Suppressor Alerts & Guard Check-Ins** in place. The folder, settings and log keep the original `short-echo` ID. No trainer is needed.
 
 Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**.
 
-**Hide enemy glow in Focus** starts on. Scan a guarded location and enemies lose their red silhouettes, including through cover. Aim with Focus and the bright bodies and weak points disappear. You still get slow motion and object highlights. Switch it off to restore the original Focus view without changing guard behavior.
+**Focus highlights** has three settings. They affect scanning and aiming. Slow motion, the ability meter and highlighted objects stay under the game's control.
+
+| Setting | What you see |
+| --- | --- |
+| **Visible only** (default) | An exposed guard can glow from head to toe, even when only partly visible. Aiming keeps the game's weak points. Solid cover that completely conceals the guard blocks both effects. |
+| **Original** | The game's usual Focus effects, including silhouettes through cover. |
+| **Hidden** | Removes enemy glow, even in the open. Aiming can still show weak points on visible body parts. |
+
+If PengVIn already saved **Hide enemy glow in Focus** in version 1.1, the upgrade keeps that preference. On becomes **Hidden** and off becomes **Original**. Choose **Visible only** to try the new behavior. Other settings carry over.
 
 **Story missions** starts on. Turn it off before a scripted stealth section to pause the Focus filter, added shot reactions, fall noises, check-ins and damage penalty during missions. Some activities share the game's mission flag and follow the same setting. Free roam remains active. The mod drops pending checks and restores the player's weapon multiplier when you opt out. A guard already alerted can stay alert, so use a checkpoint if necessary. Loading screens, cutscenes and character switches suspend new orders.
 
@@ -68,9 +76,9 @@ This uses no changes to health or game archives. The weapon adjustment also appl
 
 ## Comparing responses
 
-**Escalate** applies the reactions. **Turn only** limits them to turns. **Preview** shows predicted orders and leaves NPCs alone. **Observe base AI** watches nearby NPCs without assigning tasks or check-ins. For an unmodified comparison, also turn off **Suppressor damage -20%** and **Hide enemy glow in Focus**.
+**Escalate** applies the reactions. **Turn only** limits them to turns. **Preview** shows predicted orders and leaves NPCs alone. **Observe base AI** watches nearby NPCs without assigning tasks or check-ins. For an unmodified comparison, turn off **Suppressor damage -20%** and choose **Original** for **Focus highlights**.
 
-At Kingpin Bowling, scan from the counter with the Focus switch off and then on. Look for a guard behind a partition. At the docks, repeat while aiming at a guard near a highlighted vehicle. The vehicle should stay highlighted in both views.
+At Kingpin Bowling, use **Visible only** to scan a guard through the counter opening. Move until the wall beside the doorway completely hides the guard, then peek back. Check that the glow disappears and comes back. Repeat while aiming. Compare with **Original** and **Hidden** from the same spots. At the docks, compare the guard and the highlighted truck. Only the guard’s glow should change.
 
 1. Test the first pistol shot with two idle gang members about 10 and 20 m away. Fire away from them and move out of sight. The second shot can reach both of them.
 2. For a fall test turn **Guard check-ins** off. Wait out the quiet period. Use one suppressed pistol shot with an unaware witness 12–15 m from the victim and both over 28 m from you.
@@ -78,7 +86,7 @@ At Kingpin Bowling, scan from the counter with the Focus switch off and then on.
 
 ## Limits
 
-- The Focus switch filters the game's red and brightness-only character effects. In aimed Focus, a non-hostile person using the same brightness effect may also lose it. Other colored cues, ordinary awareness indicators, mission markers and manual tagging are separate. If PengVIn cannot validate the expected Focus call, the mod logs a warning and keeps the original highlights.
+- **Visible only** checks lines from the rendered camera to a few points on each character that Focus wants to highlight. A clear view of one sampled body part is enough. A narrow gap, a crouched pose or an unusual collision shape can hide the glow even when you see a sliver of the guard. Fast movement and crowded scenes can delay changes by a few frames. The filter also applies to non-hostiles that use the same effect. Awareness arrows and manually placed tags are separate. If PengVIn cannot validate the expected Focus call, the mod logs a warning and keeps the original highlights.
 
 - The mod recognizes models and affiliations. **Gang site NPCs** includes compound populations such as Kingpin Bowling and Brooks Boatworks. Separate known role lists select check-in crews. A generic private guard at a bank can still qualify. Named story characters, cops, the partner, allies and busy combatants are excluded from new orders.
 - The game chooses which nearby NPCs it returns, whether they can walk to a sound and whether they will finish a task. Scripted routines and combat can take priority. Sound uses straight-line distance. Only body falls use room boundaries.
@@ -111,7 +119,7 @@ The C++ source and tests are included. Run `bash src/build.sh test` from an extr
 
 **Performance log** defaults to on. It works independently of shot diagnostics. PengVIn appends `PerfV1` records to `~/.local/share/PengVIn/mods/.pengvin/logs/short-echo.log`. No separate recorder is required. Look for the latest mod startup line, then periodic records about every 10 seconds during play. A normal host shutdown writes a final partial window if needed and a session summary. A forced quit or crash can leave only the periodic records. Switching off the mod or its logging closes the current timing session and writes the totals. Turning it back on starts a new session.
 
-- The mod records script tick work in microseconds. The separate Focus rendering callback is outside this timer. `avg_us`, `p95_le_us`, `peak_us` and `over_1ms` give the mean, a histogram upper bound for the 95th percentile, the maximum and the number of callbacks taking over 1 ms. The timing excludes the summary writer. `peak_frame` and `peak_work` identify the slowest callback. Work labels can overlap.
+- The mod records script tick work in microseconds. The time includes camera checks on ticks counted by `focus_ticks`. The separate rendering callback is outside this timer. `avg_us`, `p95_le_us`, `peak_us` and `over_1ms` give the mean, a histogram upper bound for the 95th percentile, the maximum and the number of callbacks taking over 1 ms. The timing excludes the summary writer. `peak_frame` and `peak_work` identify the slowest callback. Work labels can overlap.
 - `calls` counts game-native invocations and `peak_calls` gives the largest count in one callback. They measure work volume. Individual calls can cost different amounts of time.
 - `host_avg_ms`, `host_max_ms` and `host_over_33ms` summarize PengVIn script tick intervals in milliseconds. Gaps over 250 ms are counted separately. Mods running on the same script tick see the same host interval. They include work outside these mods and cannot measure rendered FPS or identify the cause of a hitch.
 - A session line includes the earlier windows. Avoid adding these values together twice. UTC Unix timestamps and frame numbers help align the logs.

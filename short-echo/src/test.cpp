@@ -37,7 +37,10 @@ struct Sim {
     float ago=-1;
     bool fitted=true, wrongSlot=false, noBase=false, stale=false, oversized=false;
     Cell denied=0, lead=Jason, owner=Jason;
-    bool sites=true,enabled=true,hideFocus=true;
+    bool sites=true,enabled=true;
+    U32 glow=0,probes=0;
+    bool onScreen=true,obstructed=false,noHit=false,headOnly=false,hitOther=false;
+    Position aimPoint{},origin{125.25f,-5.75f,19.f};
     Cell partner=0;
     string trace,response,radioTrace,fallTrace,damageTrace;
     U32 mode=0,time=1000,first=14,burst=28;
@@ -68,7 +71,12 @@ pengvin_hook_callback_fn beforeFocus=nullptr;
 const uint64_t* focusGate=nullptr;
 bool readMock(uintptr_t addr,uint8_t* dest,size_t len) {
     if (sim.badMemory) return false;
-    if (addr==EntityPage+0x30) {assert(len==1);*dest=entityKind;return true;}
+    if (addr>=EntityPage && addr<EntityPage+0x10000) {
+        if ((addr&255)==0x30) {assert(len==1);*dest=entityKind;return true;}
+        assert(len==16 && (addr&255)==0x70);
+        struct Packed {Position p;int16_t x,y;} point{{6.25f,26.25f,18.5f},4,-1};
+        std::memcpy(dest,&point,16);return true;
+    }
     if (addr==MaskPage) {assert(len==sizeof mask);std::memcpy(dest,mask.data(),len);return true;}
     if (addr==MaskPage+8) return false;
     if (addr==Base+0x098F84A8 || addr==Base+0x09E40E38) {
@@ -103,6 +111,23 @@ bool invoke(Cell hash,const Cell* a,size_t n,Cell* out,size_t cap) {
     if (sim.denied==hash) return false;
     auto one=[&](Cell x){ out[0]=x; out[1]=0; return true; };
     auto pair=[&](Pair p){out[0]=p.a;out[1]=p.b;return true;};
+    if (hash==0x13D4BE90ACAD1FDAULL) {assert(!n);return pair(sim.origin.cells());}
+    if (hash==0x05D67639D16BE4A0ULL) {assert(n==3);return one(sim.onScreen);}
+    if (hash==0x5CE1AA79C886F927ULL) {
+        assert(n==8 && a[4]==UINT32_MAX && a[5]==Local && a[6]==PlayerB && a[7]==7);
+        assert((Pair{a[0],a[1]}==sim.origin.cells()));
+        ++sim.probes;
+        sim.aimPoint=Result{true,{a[2],a[3]}}.position();
+        assert(sim.aimPoint.valid() && sim.aimPoint.distance2({134.25f,-5.75f,18.5f})<1);
+        return one(16);
+    }
+    if (hash==0xAEF704E212175383ULL) {
+        assert(n==6 && a[0]==16 && !a[5]);
+        *reinterpret_cast<Pair*>(a[1])={sim.noHit ? 0u : 1u,0};
+        if (!sim.obstructed && (!sim.headOnly || sim.aimPoint.z>19.1f))
+            *reinterpret_cast<Pair*>(a[4])={sim.hitOther ? 101u : 100u,NpcB};
+        return one(2);
+    }
     if (hash==id::Partner) return pair({sim.partner,sim.partner ? NpcB : 0});
     if (hash==id::PlayerIndex) return one(0);
     if (hash==id::FreeAim || hash==id::LockOn) {
@@ -267,12 +292,18 @@ void setup() {
         if(sim.last.find("DamageV1 ")==0)sim.damageTrace=sim.last;
         if(sim.last.find("Check-in |")==0)sim.reports.push_back(sim.last);
     };
-    api.config.register_choice=[](uintptr_t,pengvin_utf8_t,pengvin_utf8_t,pengvin_utf8_t,const pengvin_utf8_t*,size_t n,U32 d,pengvin_config_choice_fn,uintptr_t) ->U32 {assert(n==4 && d==0);return 1;};
+    api.config.register_choice=[](uintptr_t,pengvin_utf8_t k,pengvin_utf8_t,pengvin_utf8_t,
+                const pengvin_utf8_t* labels,size_t n,U32 d,pengvin_config_choice_fn,uintptr_t) ->U32 {
+        if (str(k)=="focus_highlights") {
+            assert(n==3 && !d && str(labels[0])=="Visible only" && str(labels[1])=="Original" && str(labels[2])=="Hidden");
+            return 13;
+        }
+        assert(str(k)=="response" && n==4 && d==0);return 1;
+    };
     api.config.register_int=[](uintptr_t,pengvin_utf8_t k,pengvin_utf8_t,pengvin_utf8_t,int64_t d,int64_t,int64_t,int64_t,pengvin_config_int_fn,uintptr_t) ->U32 {
         if (str(k)=="fall_m"){assert(d==16);return 5;}if (str(k)=="single_m"){assert(d==14);return 2;}assert(d==28);return 3;
     };
     api.config.register_bool=[](uintptr_t,pengvin_utf8_t k,pengvin_utf8_t,pengvin_utf8_t,bool d,pengvin_config_bool_fn,uintptr_t)->U32 {
-        if (str(k)=="hide_focus_enemies") {assert(d);return 13;}
         if (str(k)=="story_missions") {assert(d);return 12;}
         if (str(k)=="damage_penalty") {assert(d);return 11;}
         if (str(k)=="radio_test") {assert(!d);return 10;}
@@ -280,8 +311,8 @@ void setup() {
         if (str(k)=="enabled") {assert(d);return 8;}
         if (str(k)=="perf_log") {assert(d);return 7;}
         if (str(k)=="check_ins") {assert(d);return 6;}assert(str(k)=="diagnostics" && d);return 4;};
-    api.config.get_choice=[](uintptr_t,U32 i) {assert(i==1);return sim.mode;};
-    api.config.get_bool=[](uintptr_t,U32 i) {if(i==13)return sim.hideFocus;if(i==12)return sim.missions;if(i==11)return sim.penalty;if(i==10)return sim.radioTest;if(i==9)return sim.sites;if(i==8)return sim.enabled;if(i==7)return sim.timing;if (i==6)return sim.checks;assert(i==4);return sim.diagnostics;};
+    api.config.get_choice=[](uintptr_t,U32 i) {if(i==13)return sim.glow;assert(i==1);return sim.mode;};
+    api.config.get_bool=[](uintptr_t,U32 i) {if(i==12)return sim.missions;if(i==11)return sim.penalty;if(i==10)return sim.radioTest;if(i==9)return sim.sites;if(i==8)return sim.enabled;if(i==7)return sim.timing;if (i==6)return sim.checks;assert(i==4);return sim.diagnostics;};
     api.config.get_int=[](uintptr_t,U32 i) ->int64_t {if(i==5)return sim.fallRange;assert(i==2 || i==3);return i==2?sim.first:sim.burst;};
 }
 void tick(bool fire=true,U32 dt=0) {sim.fire=fire;sim.time+=dt;callbacks.tick(0,sim.time,0.03,true);}
