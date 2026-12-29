@@ -1,8 +1,8 @@
 # Stealth Rebalance
 
-Version 1.2.1 for GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. This updates **Suppressor Alerts & Guard Check-Ins** in place. The folder, settings and log keep the original `short-echo` ID. No trainer is needed.
+Version 1.2.2 for GTA VI story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. This updates **Suppressor Alerts & Guard Check-Ins** in place. The folder, settings and log keep the original `short-echo` ID. No trainer is needed.
 
-Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**.
+Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. **Enabled** starts on once you enable the mod in the launcher. Turn it off here to suspend the mod during play. The mod uses the game's normal controls and adds no hotkeys. It works offline, with no extra mod dependencies. It makes no direct edits to saves. The game can still save the consequences of a fight or a mission. Keep a manual save before experimenting.
 
 **Focus highlights** has three settings. They affect scanning and aiming. Slow motion, the ability meter and highlighted objects stay under the game's control.
 
@@ -76,7 +76,9 @@ This uses no changes to health or game archives. The weapon adjustment also appl
 
 ## Comparing responses
 
-**Escalate** applies the reactions. **Turn only** limits them to turns. **Preview** shows predicted orders and leaves NPCs alone. **Observe base AI** watches nearby NPCs without assigning tasks or check-ins. For an unmodified comparison, turn off **Suppressor damage -20%** and choose **Original** for **Focus highlights**.
+**Gang site NPCs** starts on and includes guards at compounds and other gang locations. Turn it off to restrict reactions to street populations. **First pistol shot (m)** and **Second shot (m)** set the first two radii. Each further shot adds the first radius up to the sixth level, with a maximum of 100 m for custom values.
+
+**Response** defaults to **Escalate**, which applies the reactions. **Turn only** limits them to turns. **Preview** shows predicted orders and leaves NPCs alone. **Observe base AI** watches nearby NPCs without assigning tasks or check-ins. For an unmodified comparison, turn off **Suppressor damage -20%** and choose **Original** for **Focus highlights**.
 
 At Kingpin Bowling, use **Visible only** to scan a guard through the counter opening. Move until the wall beside the doorway completely hides the guard, then peek back. Check that the glow disappears and comes back. Repeat while aiming. Compare with **Original** and **Hidden** from the same spots. At the docks, compare the guard and the highlighted truck. Only the guard’s glow should change.
 
@@ -95,7 +97,9 @@ At Kingpin Bowling, use **Visible only** to scan a guard through the counter ope
 
 ## Install and remove
 
-With PengVIn and the game closed, extract the ZIP into `~/.local/share/PengVIn/mods/`. Confirm `short-echo/mod.toml` and `short-echo/libshort_echo.so` are together. Enable **Stealth Rebalance** in the launcher's **Mods** tab. Disable it there and restart for completely stock behavior from this mod. The package contains no saves or automation helpers.
+In **Mods → Browse → Sources**, add the [official GitHub repository](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance) as a source. Choose **Install** in **Browse** and enable **Stealth Rebalance** under **Installed**. Close the game before using **Update**, disabling the mod or choosing **Remove**.
+
+For a manual install, close PengVIn too. Back up the old `short-echo` folder outside the mods directory, then extract the package into your configured mods directory (normally `~/.local/share/PengVIn/mods/`). Confirm `short-echo/mod.toml` and `short-echo/libshort_echo.so` are together. Enable the mod under **Installed**. To roll back, move the new folder out and restore the backup with its original name. Restart after changing files.
 
 ## Diagnostics
 
@@ -113,7 +117,7 @@ With PengVIn and the game closed, extract the ZIP into `~/.local/share/PengVIn/m
 
 For hit comparisons, leave **Body fall (m)** above zero and **Log shots** on. `DamageV1` samples the aimed NPC before the shot and about 250 ms later. Use matching ammo, armor, model, hit location and distance. A hit flag can be stale. Discard fatal hits and bursts when estimating a damage ratio.
 
-The C++ source and tests are included. Run `bash src/build.sh test` from an extracted working copy with GCC on Linux to exercise the real library in a simulated host.
+The [source repository](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance) includes C++ tests. Run `bash short-echo/src/build.sh test` from its root with GCC on Linux to exercise the library in a simulated host.
 
 ## Performance log
 
@@ -123,3 +127,8 @@ The C++ source and tests are included. Run `bash src/build.sh test` from an extr
 - `calls` counts game-native invocations and `peak_calls` gives the largest count in one callback. They measure work volume. Individual calls can cost different amounts of time.
 - `host_avg_ms`, `host_max_ms` and `host_over_33ms` summarize PengVIn script tick intervals in milliseconds. Gaps over 250 ms are counted separately. Mods running on the same script tick see the same host interval. They include work outside these mods and cannot measure rendered FPS or identify the cause of a hitch.
 - A session line includes the earlier windows. Avoid adding these values together twice. UTC Unix timestamps and frame numbers help align the logs.
+
+
+## Terms
+
+© 2026 KevinMilesCode. Personal play is permitted. Please share the official link and request permission before redistributing or selling copies. See [LICENSE](LICENSE), [credits](CREDITS.md) and the [Kerosene notice](KEROSENE-LICENSE.txt).

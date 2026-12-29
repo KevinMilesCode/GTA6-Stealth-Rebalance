@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "branch": "main",
+  "mods": [
+    {
+      "id": "short-echo",
+      "added": "2026-12-29T00:30:05Z",
+      "name": "Stealth Rebalance",
+      "version": "1.2.2",
+      "author": "KevinMilesCode",
+      "updated": "2026-12-29T00:30:05Z",
+      "category": "Gameplay",
+      "summary": "Keep Focus highlights on exposed guards. Repeated suppressed shots, falling bodies and missed check-ins can draw guards to investigate.",
+      "description": "Visible only keeps glow and aiming cues on partly exposed guards. Choose Original or Hidden to change it. A suppressed pistol starts at 14 m. Other weapons start at 42 m and repeated shots can reach 84 m. Guards hear a body fall within 16 m, halved across known rooms. Organized crews can check a missing guard’s last post. Adjust hearing, gang sites, check-ins and the 20% suppressor damage penalty in the mod menu. Preview shows predicted reactions. Radio test temporarily speeds up checks for nearby gangs and guards.",
+      "library": "libshort_echo.so",
+      "requires": [],
+      "hotkeys": "No new hotkeys. Open Pause > Settings > PengVIn > Mods > Stealth Rebalance.",
+      "notes": "Requires title build 1.0.2.1, PengVIn ABI 1.10 and Linux x86-64 with glibc 2.38 or newer. Story missions starts on. Turn it off before scripted sections if needed. No direct save edits. Normal gameplay consequences can persist. Avoid overlapping Focus filters and per-weapon damage modifiers. Local logs are optional. Existing Focus preferences carry over. Personal play permitted. Redistribution requires permission from KevinMilesCode.",
+      "upstream": "https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance",
+      "prebuilt": {
+        "repo": "KevinMilesCode/GTA6-Stealth-Rebalance",
+        "tag": "v1.2.2",
+        "asset": "short-echo-1.2.2-linux-x86_64.tar.gz",
+        "sha256": "8cc340fd632f9c1e3516727062f15a977d48ffd947075b4dd0547f4c229cc1b8",
+        "size": 88582
+      }
+    }
+  ],
+  "linked": []
+}

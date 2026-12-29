@@ -1,5 +1,6 @@
 name = "Stealth Rebalance"
-version = "1.2.1"
+version = "1.2.2"
+author = "KevinMilesCode"
 description = "Focus highlights exposed enemies and hides those behind walls. Guards hear suppressed shots and falls, and check on missing teammates. Optional suppressor damage penalty."
 library = "libshort_echo.so"
 enabled = false

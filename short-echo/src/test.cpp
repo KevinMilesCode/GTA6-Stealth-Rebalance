@@ -330,7 +330,12 @@ int main() {
     auto entry=reinterpret_cast<pengvin_mod_entry_fn>(dlsym(so,"pengvin_mod_entry"));
     assert(entry);setup();
     assert(!entry(nullptr,&callbacks));api.title_timestamp=0;
-    assert(!entry(&api,&callbacks));setup();api.size=12;assert(!entry(&api,&callbacks));setup();
+    assert(!entry(&api,&callbacks));setup();
+    for (auto size : {size_t{12},size_t{1752},sizeof(api)-1}) {
+        api.size=size;
+        assert(!entry(&api,&callbacks));
+    }
+    setup();
     api.hooks.stage_call=nullptr;
     assert(entry(&api,&callbacks) && callbacks.tick && !beforeFocus);
     reset();tick();assert(sim.orders.size()==1);

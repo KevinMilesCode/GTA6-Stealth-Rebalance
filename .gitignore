@@ -15,3 +15,7 @@
 .vscode/
 .idea/
 *~
+
+# Downloadable release assets
+*.tar.gz
+*.sha256

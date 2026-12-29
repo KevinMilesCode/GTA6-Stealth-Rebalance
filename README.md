@@ -1,10 +1,10 @@
 # Stealth Rebalance
 
-**GTA VI story mode** · Linux x86-64 · PengVIn ABI 1.10 · Game build 1.0.2.1
+**GTA VI story mode** · Build 1.0.2.1 · PengVIn ABI 1.10 · Linux x86-64
 
 One suppressed pistol shot can turn a guard’s head at **14 m**. Three quick shots can bring guards from **42 m** away. They search where you fired, so moving after a shot matters. A falling body or a missed check-in can still give you away.
 
-**[Download Stealth Rebalance 1.2.1](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases)** · [Install](#install) · [Settings](#settings) · [Full guide](short-echo/README.md)
+**[Download Stealth Rebalance 1.2.2](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases)** · [Install](#install) · [Settings](#settings) · [Full guide](short-echo/README.md)
 
 | Scanning at Brooks Boatworks | Aiming at Kingpin Bowling |
 | --- | --- |
@@ -25,14 +25,28 @@ Follow the guard in the bright doorway from right to left. The guard beside the 
 
 ## Install
 
-The prebuilt ZIP needs **glibc 2.43 or newer**. If your system has an older version, [build locally](#build-locally). No trainer is required.
+You’ll need PengVIn with ABI 1.10 and Linux x86-64 with glibc 2.38 or newer for the prebuilt download. No trainer, additional mods or custom hotkeys are required.
 
-1. Close the game and launcher. Move any previous `short-echo` folder outside the mods directory as a backup.
-2. In [Releases](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases), download **`Stealth-Rebalance-1.2.1.zip`** under **Assets**. GitHub’s *Source code* archives require a separate build.
-3. Extract the ZIP into `~/.local/share/PengVIn/mods/`. Check that `short-echo/mod.toml` and `short-echo/libshort_echo.so` sit together.
-4. Open **PengVIn → Mods**, enable **Stealth Rebalance** and start story mode.
+### In PengVIn
 
-**Upgrading?** This replaces **Suppressor Alerts & Guard Check-Ins** in the same folder. Version 1.1’s saved **Hide enemy glow in Focus** switch carries over as **Hidden** (on) or **Original** (off). Choose **Visible only** to try the new mode.
+1. Close the game. In **Mods → Browse → Sources**, paste this into **Source link**.
+
+   ```text
+   https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance
+   ```
+
+2. Choose **Add**, find **Stealth Rebalance** in **Browse** and select **Install**.
+3. Open **Mods → Installed**, enable **Stealth Rebalance** and start story mode.
+
+### Manual install
+
+Close the game and launcher. Download **`short-echo-1.2.2-linux-x86_64.tar.gz`** from [Releases](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases). Extract it into your configured mods directory, usually `~/.local/share/PengVIn/mods/`. Check that `mod.toml` and `libshort_echo.so` sit directly inside `short-echo/`. Enable the mod under **Installed**.
+
+### Upgrading
+
+This replaces **Suppressor Alerts & Guard Check-Ins**. Close the game and use **Update** under **Installed**. For a manual install, move the old `short-echo` folder outside the mods directory as a backup before extracting the new one. Do this before switching from a manual install to Browse, too.
+
+A saved **Hide enemy glow in Focus** switch from 1.1 carries over as **Hidden** (on) or **Original** (off). Select **Visible only** to try the new mode.
 
 ## Suppressors and guard reactions
 
@@ -47,11 +61,13 @@ Guards within 7 m can investigate even the first pistol shot. Every shot restart
 
 - **Body falls.** Guards can hear someone collapse after a suppressed hit, even with their backs turned. The default range is 16 m outdoors or in the same room and 8 m across known room boundaries.
 - **Missed check-ins.** Organized crews can send someone to a missing guard’s last post. A second missed reply puts the crew on high alert. Street gangs skip scheduled checks. There’s no added radio audio.
-- **Suppressed damage.** Your suppressed weapon deals 20% less base damage by default. You can disable the penalty. Normal damage falloff still applies.
+- **Suppressed damage.** Your suppressed weapon gets a 20% damage penalty by default. Use **Suppressor damage -20%** to turn it off. Normal damage falloff still applies.
 
 ## Settings
 
-Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**.
+Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. Changes apply during play. **Enabled** pauses or resumes the mod. **Story missions** starts on.
+
+Keep a manual save before a scripted stealth section. The mod works offline and makes no direct save edits. The game can still save the consequences of a fight. Avoid using two mods that change the same Focus effects or weapon damage multiplier.
 
 | I want to… | Change this |
 | --- | --- |
@@ -59,8 +75,10 @@ Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**.
 | Keep the game’s normal Focus | **Focus highlights → Original** |
 | Remove enemy glow altogether | **Focus highlights → Hidden**. Aiming can still mark visible weak points. |
 | Avoid interfering with a scripted sequence | Turn **Story missions** off before starting it. Free roam stays active. |
-| See who would react without sending guards to investigate | Choose **Response → Preview**. Focus and damage have separate controls. |
-| Try check-ins with a nearby gang | Enable **Radio test**, wait for **On duty**, then take down one member. Switch it off afterward. |
+| See who would react without sending guards to investigate | Choose **Response → Preview**. Return to **Escalate** for normal reactions. |
+| Try check-ins with a nearby gang | Leave **Guard check-ins** on. Enable **Radio test**, wait for **On duty**, then take down one member. Switch it off afterward. |
+
+**First pistol shot (m)**, **Second shot (m)** and **Body fall (m)** adjust hearing. Set the fall range to zero to disable it. **Gang site NPCs** includes posted guards and compound crews by default. **Log shots** and **Performance log** save local diagnostics and can be turned off independently.
 
 [Guard schedules](short-echo/README.md#guard-check-ins) · [Radio test](short-echo/README.md#radio-test) · [Reaction settings](short-echo/README.md#comparing-responses) · [Performance log](short-echo/README.md#performance-log)
 
@@ -73,7 +91,7 @@ Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**.
 - **No change in game?** Check both the launcher switch and the in-game **Enabled** setting. Confirm your game build and look for the startup line in `~/.local/share/PengVIn/mods/.pengvin/logs/short-echo.log`.
 - **A highlight appears late?** A narrow gap or unusual pose can hide the few body points Focus checks. Fast movement and crowds can delay updates by a few frames. Manual tags and awareness arrows are separate.
 - **Guards stayed put?** Combat and scripted routines can take priority. [Diagnostics](short-echo/README.md#diagnostics) explain the log. Include your game build, PengVIn version and steps to reproduce when [reporting an issue](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/issues/new/choose).
-- **Want to remove it?** Disable the mod in PengVIn and restart. To uninstall, close the game and launcher and move `short-echo` out of the mods directory.
+- **Want to remove it?** Close the game. Disable the mod under **Installed**, then choose **Remove**. For a manual install, close PengVIn and move `short-echo` out of the mods directory. To roll back, restore your backup with the original folder name.
 
 </details>
 
@@ -87,4 +105,8 @@ bash short-echo/src/build.sh test
 
 This builds the library and runs the tests without launching the game. Install the resulting `short-echo` folder as above.
 
-[Technical credits](short-echo/CREDITS.md) · [Kerosene license](short-echo/KEROSENE-LICENSE.txt) · [PengVIn SDK notice](short-echo/src/pengvin_mod.h)
+## Terms of use
+
+© 2026 KevinMilesCode. Download, build and play for personal use. Please share the official link. Get permission before redistributing the mod or its source, publishing modified versions or selling copies.
+
+[Full terms](LICENSE) · [Technical credits](short-echo/CREDITS.md) · [Kerosene license](short-echo/KEROSENE-LICENSE.txt) · [PengVIn SDK notice](short-echo/src/pengvin_mod.h)

@@ -5,6 +5,13 @@
 #include "sequence.h"
 #include "focus.h"
 
+// glibc 2.43 introduced new default float math symbols. Keep the original
+// x86-64 versions so a release built on a newer distro still runs on 2.38.
+#if defined(__GLIBC__) && defined(__x86_64__)
+__asm__(".symver sqrtf,sqrtf@GLIBC_2.2.5");
+__asm__(".symver acosf,acosf@GLIBC_2.2.5");
+#endif
+
 namespace echo {
 constexpr U32 Build=1794606036;
 constexpr U32 Mission=0x098F84A8, Activity=0x09E40E38; // 1.0.2.1, Kerosene weatherfix.cpp
@@ -540,6 +547,6 @@ bool pengvin_mod_entry(const pengvin_host_api_t* h,pengvin_mod_callbacks_t* cb) 
     if (!focus::install()) log("Focus filter unavailable. Keeping original highlights.");
     cb->tick=tick;
     cb->shutdown=[](uintptr_t ctx) noexcept {focus::stop();stopPerf(ctx);};
-    log("Stealth Rebalance 1.2.1 ready. Focus, story missions and suppressor damage can be changed live.");
+    log("Stealth Rebalance 1.2.2 ready. Focus, story missions and suppressor damage can be changed live.");
     return true;
 }
