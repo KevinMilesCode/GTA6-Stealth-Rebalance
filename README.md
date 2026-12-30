@@ -2,7 +2,9 @@
 
 **Story mode** · Build 1.0.2.1 · PengVIn ABI 1.10 · Linux x86-64
 
-A guard who never hears your shot can still hear a teammate hit the ground. Even a quiet takedown can lead to a search when that teammate misses a check-in. Meanwhile, Focus only highlights enemies you can see.
+Say there’s a guard 20 m away. He’s too far away to hear the first shot from your suppressed pistol. Fire again ten seconds later and he can hear it just fine.
+
+You can move before he gets there, but you’ve got more to worry about than the gunshot. He might hear a body hit the ground, find a teammate down or wonder why nobody answered the last check-in.
 
 **[Download 1.2.2](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases/tag/v1.2.2)** · [Install](#install) · [Build locally](#build-locally) · [Suppressors](#suppressors-and-guard-reactions) · [Guard check-ins](#guard-check-ins) · [Settings](#settings) · [Full guide](short-echo/README.md)
 
@@ -12,7 +14,7 @@ A guard who never hears your shot can still hear a teammate hit the ground. Even
 | --- | --- |
 | [![Focus highlights three exposed guards, a yellow truck and a red canister at the docks](docs/images/dock-scan.png)](docs/images/dock-scan.png) | [![A guard visible above a counter keeps the full Focus glow and aiming weak points](docs/images/counter.png)](docs/images/counter.png) |
 
-**Visible only** keeps the normal Focus glow and weak points when a guard peeks over cover. Move behind a solid wall and the glow disappears. Slow motion and object highlights stay intact.
+If you can see a guard peeking over a counter, **Visible only** keeps the usual glow and aiming weak points. Once the guard steps behind a solid wall, the glow disappears. You still get slow motion and highlighted objects.
 
 <details>
 <summary>See a guard walk behind a wall during one scan</summary>
@@ -27,7 +29,7 @@ Follow the guard in the bright doorway from right to left. The guard beside the 
 
 ## Suppressors and guard reactions
 
-One suppressed pistol shot can turn a guard’s head from **14 m** away. Within **7 m**, they can come looking. Fire again and guards farther away can join the search. They head for the spot where you fired, so moving afterward matters.
+With a suppressed pistol, the first shot can make a guard turn from **14 m** away. Within **7 m**, they can come looking. Move after you fire and you can watch them search the spot you’ve just left.
 
 | Suppressed fire | Hearing range | Quiet time to reset |
 | --- | ---: | ---: |
@@ -38,19 +40,23 @@ One suppressed pistol shot can turn a guard’s head from **14 m** away. Within 
 
 Each shot restarts the quiet period. Switching guns keeps the current level. Firing more than 100 m from your last shot starts a new sequence.
 
-**Damage.** Your suppressed gun deals 20% less damage by default. Turn off **Suppressor damage -20%** to restore normal damage. The game’s usual damage falloff still applies.
+Your suppressed gun deals **20% less damage** by default. Turn off **Suppressor damage -20%** to restore normal damage. The game’s usual damage falloff still applies.
 
-**Hearing a fall.** After a suppressed hit, guards can hear someone collapse even with their backs turned. The default range is **16 m** outdoors or in the same room and **8 m** across known room boundaries or between indoors and outdoors. A guard can leave the firing spot to investigate where the body landed.
+### Who hears the body land?
+
+A guard can have their back to you and still hear someone collapse after a suppressed hit. Outdoors or in the same room, that sound carries **16 m**. It drops to **8 m** if the game puts them in different rooms, or if one is inside and the other is outside. A guard on the way to check out the shot can change course and head for the body.
 
 ## Guard check-ins
 
-With **Guard check-ins** on by default, organized crews can notice a missing teammate even after a quiet **melee takedown**. The mod needs to see at least two eligible teammates on foot before one goes down.
+Take a guard down in melee and the rest of the crew might have no idea anything happened. That can change the next time they check in.
 
-- **One missed reply** sends the nearest available teammate to check the missing guard’s last post. If the guard recovers before the retry, the crew can stand down.
-- **A second miss or two people missing at once** puts the crew on high alert. All available teammates can join the search at the last post.
-- **Spotting a body** triggers high alert immediately, even if nobody heard the fall. If a teammate faces the body and has a clear view within **12 m**, the crew searches where the body was seen.
+The **Guard check-ins** setting is on by default. The mod needs to pick up at least two members of the same crew on foot before one goes down.
 
-**High alert lasts 90 seconds.** During that time or while waiting for a reply, a guard who would usually just turn toward a shot can investigate it instead. The game still handles identification, combat and police dispatch. Check-ins add no radio audio.
+- **One missed reply** sends the nearest available teammate to the guard’s last post. If the guard gets back up before the next call, the crew can stand down.
+- **Two missed replies** put the crew on high alert. The same thing happens if two people miss a single call. Other available teammates can join the search at the last post.
+- **Spotting a body** skips the wait. A teammate facing the body with a clear view from within **12 m** can put the crew on high alert and bring the search straight to the body.
+
+**High alert lasts 90 seconds.** While the crew is on alert or waiting for a reply, a guard who’d usually just turn toward a shot may walk over to investigate. You won’t hear extra radio chatter. The game still handles combat, identification and police dispatch.
 
 | Crew | Normal check-in interval | Retry after a miss |
 | --- | ---: | ---: |
@@ -89,7 +95,7 @@ PengVIn keeps your saved settings. To limit enemy highlights to guards you can s
 
 ## Settings
 
-Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. Changes apply during play. **Enabled** pauses or resumes the mod. **Story missions** starts on. Turn it off before a scripted section to keep the mod active only in free roam.
+Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. Changes apply during play. **Enabled** pauses or resumes the mod. The mod runs during **Story missions** by default. Switch that setting off before a scripted section to keep the mod active only in free roam.
 
 | Focus highlights | What you see |
 | --- | --- |
