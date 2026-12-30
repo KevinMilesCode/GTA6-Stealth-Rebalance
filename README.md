@@ -40,11 +40,15 @@ With a suppressed pistol, the first shot can make a guard turn from **14 m** awa
 
 Each shot restarts the quiet period. Switching guns keeps the current level. Firing more than 100 m from your last shot starts a new sequence.
 
+Use **First pistol shot (m)** and **Second shot (m)** to [adjust how far guards can hear you](short-echo/README.md#what-guards-hear).
+
 Your suppressed gun deals **20% less damage** by default. Turn off **Suppressor damage -20%** to restore normal damage. The game’s usual damage falloff still applies.
 
 ### Who hears the body land?
 
 A guard can have their back to you and still hear someone collapse after a suppressed hit. Outdoors or in the same room, that sound carries **16 m**. It drops to **8 m** if the game puts them in different rooms, or if one is inside and the other is outside. A guard on the way to check out the shot can change course and head for the body.
+
+Set **Body fall (m)** to zero to turn off the noise from a fall. A teammate can still spot the body.
 
 ## Guard check-ins
 
@@ -110,15 +114,13 @@ Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. Changes 
 | **Preview** | Continue their usual routines while you see which reactions the mod would request. |
 | **Observe base AI** | Follow the game’s own behavior while the mod records nearby reactions. Check-ins pause. |
 
-**Try check-ins with a street gang.** Leave **Guard check-ins** on and **Response** set to **Escalate**. Switch on **Radio test**, approach a group on foot and wait for **On duty**. Take one member down out of sight. Look for **Missed reply**, then **High alert** about five seconds later if they stay down. Turn **Radio test** off to restore normal schedules.
-
-- **Hearing.** Adjust **First pistol shot (m)**, **Second shot (m)** and **Body fall (m)**. Setting the fall range to zero silences the landing. A teammate can still see the body.
-- **Who reacts.** **Gang site NPCs** includes posted guards and compound crews by default. Turn it off to limit reactions to street populations.
+- **Radio test** speeds up check-ins and includes street gangs. Turn it off afterward to restore normal schedules.
+- **Gang site NPCs** includes posted guards and compound crews by default. Turn it off to limit reactions to people on the street.
 - **Diagnostics.** **Log shots** records shots, check-ins and reactions. **Performance log** records timing summaries. Both start on, stay local and can be switched off independently.
 
 Keep a manual save before a scripted stealth section. The mod works offline and makes no direct save edits. The game can still save the consequences of a fight. Avoid using two mods that change the same Focus effects or weapon damage multiplier.
 
-[Guard schedules](short-echo/README.md#guard-check-ins) · [Radio test](short-echo/README.md#radio-test) · [Reaction settings](short-echo/README.md#comparing-responses) · [Performance log](short-echo/README.md#performance-log)
+[Guard schedules](short-echo/README.md#guard-check-ins) · [Radio test](short-echo/README.md#radio-test) · [Hearing distances](short-echo/README.md#what-guards-hear) · [Performance log](short-echo/README.md#performance-log)
 
 ## Troubleshooting
 

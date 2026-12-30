@@ -2,7 +2,9 @@
 
 Version 1.2.2 for story mode on Linux with PengVIn ABI 1.10 and game build 1.0.2.1. No trainer is needed.
 
-Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. **Enabled** starts on once you enable the mod in the launcher. Turn it off here to suspend the mod during play. The mod uses the game's normal controls and adds no hotkeys. It works offline, with no extra mod dependencies. It makes no direct edits to saves. The game can still save the consequences of a fight or a mission. Keep a manual save before experimenting.
+## Settings
+
+Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. Turn off **Enabled** here to pause the mod without leaving the game. The mod uses the game's normal controls and adds no hotkeys. It works offline, with no extra mod dependencies. It makes no direct edits to saves. The game can still save the consequences of a fight or a mission. Keep a manual save before experimenting.
 
 **Focus highlights** has three settings. They affect scanning and aiming. Slow motion, the ability meter and highlighted objects stay under the game's control.
 
@@ -14,9 +16,18 @@ Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance**. **Enable
 
 PengVIn keeps your settings across updates. If you see different highlights, check your saved **Focus highlights** choice.
 
-**Story missions** starts on. Turn it off before a scripted stealth section to pause the Focus filter, added shot reactions, fall noises, check-ins and damage penalty during missions. Some activities share the game's mission flag and follow the same setting. Free roam remains active. The mod drops pending checks and restores the player's weapon multiplier when you opt out. A guard already alerted can stay alert, so use a checkpoint if necessary. Loading screens, cutscenes and character switches suspend new orders.
+The mod runs during **Story missions** by default. Turn it off before a scripted stealth section to pause the Focus filter, added shot reactions, fall noises, check-ins and damage penalty during missions. Some activities share the game's mission flag and follow the same setting. Free roam remains active. The mod drops pending checks and restores the player's weapon multiplier when you opt out. A guard already alerted can stay alert, so use a checkpoint if necessary. Loading screens, cutscenes and character switches suspend new orders.
 
-**Suppressor damage -20%** is also live. Leave it on to reduce the damage of the suppressed gun in your hands. No restart is needed to change these switches.
+**Suppressor damage -20%** reduces the damage of the suppressed gun in your hands. You can switch it off at any time.
+
+**Gang site NPCs** includes posted guards and compound crews by default. Turn it off to limit reactions to people on the street.
+
+| Response | What happens |
+| --- | --- |
+| **Escalate** (default) | Guards turn toward a sound or go looking for its source. |
+| **Turn only** | Guards look toward the sound without starting a search. |
+| **Preview** | You see who would react without changing what the guards do. |
+| **Observe base AI** | The mod records how nearby guards react on their own and pauses check-ins. |
 
 ## What guards hear
 
@@ -31,7 +42,11 @@ A guard can investigate where a sound occurred. Moving away can draw attention t
 | Next | 70 m | 150 s |
 | Further shots | 84 m | 180 s |
 
-The first pistol shot draws a search within 7 m and a turn farther out. Repeats draw searches, with more distant guards drawn in at high alert. The quiet time is how long another shot will escalate the response. Guards choose how long to stay at a search. Each shot starts the quiet period again. Changing guns keeps the current level. Firing over 100 m from the last shot starts a new sequence. Moving after firing does not redirect an existing search.
+At the default distances, a guard within 7 m can investigate the first pistol shot. Farther out, they may just turn. If you move, a guard already looking for you will keep searching the spot where you fired.
+
+**First pistol shot (m)** and **Second shot (m)** set the first two hearing distances. Each shot after that adds the first distance, up to the sixth shot or 100 m. The second shot always carries at least 1 m farther than the first.
+
+Each shot restarts the quiet period. Switching guns keeps the current level. Wait out the timer or fire more than 100 m from your last shot to start fresh. Guards decide how long to keep searching.
 
 **Body fall (m)** defaults to 16 outdoors and within one room, even behind a guard. Different known rooms, separate interiors and indoor–outdoor boundaries halve it to 8 m. Missing room information leaves the full range. The game supplies room IDs, so an open door can still count as a boundary. Zero disables these reactions.
 
@@ -60,31 +75,17 @@ To see the schedule, open **Pause → Settings → PengVIn → Mods → Stealth 
 
 ## Radio test
 
-Open **Pause → Settings → PengVIn → Mods → Stealth Rebalance** and turn **Radio test** on. With the default **Guard check-ins** and **Escalate** settings, that's the only switch you need. It starts off and PengVIn saves your choice.
+For faster check-ins, switch on **Radio test**. Leave **Guard check-ins** on and **Response** set to **Escalate**. Nearby guards and gang members count as one crew, even if they normally skip check-ins.
 
-1. Approach two or more gang members or guards on foot in free roam. **On duty** confirms the mod has seen them standing. The test treats up to 12 recognized NPCs within 60 m of you as one crew, even street gangs, dealers and bank guards. Unrelated groups can get mixed together. If the mod needs more people, try aiming toward the group so it can check the area around your target too.
-2. Take one down. The test checks roughly once per second. If the mod is tracking a fresh collapse, the first test call can wait one scan to give nearby NPCs a chance to hear the landing. **Body fall** shows the number of requests from that sound. Knockouts require two seconds down to miss a call and other sustained falls require five. **Missed reply** shows how many requests went to the nearest available teammate. A teammate already investigating the fall may still be busy.
-3. If the person stays down, **High alert** follows about five seconds after the missed reply. A visible body or two people down together can trigger it directly. For a clean radio test at the defaults, keep the second NPC more than 16 m from the first and both more than 28 m from you. The mod adds text notifications without voice audio.
+**On duty** means the crew is ready. If someone goes down and stays down, **High alert** follows about five seconds after **Missed reply**. A visible body or two missing teammates can trigger it sooner.
 
-Turn **Radio test** off to clear the test crew and restore the normal schedules. The switch leaves shot and fall ranges alone. **Preview** shows predictions, **Turn only** limits responses to turns, and **Observe base AI** or disabling **Guard check-ins** suspends the test. With **Gang site NPCs** enabled, the test also considers recognized gang and guard models in population types 6–8. Player allies, police and identified story characters stay excluded.
+PengVIn remembers this setting. Switch it off afterward to restore each crew’s usual schedule. Hearing distances stay the same.
 
 ## Suppressor damage
 
 The mod uses the game's multiplier for the current weapon on the controlled character. It requests 0.8 while the gun is suppressed, then restores 1.0 on a swap, removal or opt-out. NPC weapons keep their own settings. The game's built-in falloff still applies. Armor, hit location, critical hits, wounded states and rounding affect the actual health loss. Avoid combining this with another mod that writes the same per-weapon multiplier.
 
-This uses no changes to health or game archives. The weapon adjustment also applies in **Preview** and **Observe base AI**. Turn it off for a stock comparison.
-
-## Comparing responses
-
-**Gang site NPCs** starts on and includes guards at compounds and other gang locations. Turn it off to restrict reactions to street populations. **First pistol shot (m)** and **Second shot (m)** set the first two radii. Each further shot adds the first radius up to the sixth level, with a maximum of 100 m for custom values.
-
-**Response** defaults to **Escalate**, which applies the reactions. **Turn only** limits them to turns. **Preview** shows predicted orders and leaves NPCs alone. **Observe base AI** watches nearby NPCs without assigning tasks or check-ins. For an unmodified comparison, turn off **Suppressor damage -20%** and choose **Original** for **Focus highlights**.
-
-At Kingpin Bowling, use **Visible only** to scan a guard through the counter opening. Move until the wall beside the doorway completely hides the guard, then peek back. Check that the glow disappears and comes back. Repeat while aiming. Compare with **Original** and **Hidden** from the same spots. At the docks, compare the guard and the highlighted truck. Only the guard’s glow should change.
-
-1. Test the first pistol shot with two idle gang members about 10 and 20 m away. Fire away from them and move out of sight. The second shot can reach both of them.
-2. For a fall test turn **Guard check-ins** off. Wait out the quiet period. Use one suppressed pistol shot with an unaware witness 12–15 m from the victim and both over 28 m from you.
-3. For a radio-only comparison set **Body fall (m)** to zero, enable **Guard check-ins** and **Radio test**, then wait for **On duty**. Restore the fall setting and switch off **Radio test** afterward.
+The damage setting also applies in **Preview** and **Observe base AI**. Turn off **Suppressor damage -20%** if you want the game’s usual weapon damage in those modes.
 
 ## Limits
 
