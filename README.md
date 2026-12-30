@@ -4,7 +4,7 @@
 
 A guard who never hears your shot can still hear a teammate hit the ground. Even a quiet takedown can lead to a search when that teammate misses a check-in. Meanwhile, Focus only highlights enemies you can see.
 
-**[Build locally](#build-locally)** · [Install](#install) · [Releases](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases) · [Suppressors](#suppressors-and-guard-reactions) · [Guard check-ins](#guard-check-ins) · [Settings](#settings) · [Full guide](short-echo/README.md)
+**[Download 1.2.2](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases/tag/v1.2.2)** · [Install](#install) · [Build locally](#build-locally) · [Suppressors](#suppressors-and-guard-reactions) · [Guard check-ins](#guard-check-ins) · [Settings](#settings) · [Full guide](short-echo/README.md)
 
 ## Focus highlights
 
@@ -64,8 +64,6 @@ You can arrive partway through a shift, so the first call may come sooner. Takin
 
 ## Install
 
-**The 1.2.2 download is still a draft.** You can [build the source](#build-locally) now. The launcher and archive steps below apply once the release is public.
-
 You’ll need PengVIn with ABI 1.10 and Linux x86-64 with glibc 2.38 or newer for the prebuilt download. No trainer, additional mods or custom hotkeys are required.
 
 ### In PengVIn
@@ -81,7 +79,7 @@ You’ll need PengVIn with ABI 1.10 and Linux x86-64 with glibc 2.38 or newer fo
 
 ### Manual install
 
-Close the game and launcher. Download **`short-echo-1.2.2-linux-x86_64.tar.gz`** from [Releases](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases). Extract it into your configured mods directory, usually `~/.local/share/PengVIn/mods/`. Check that `mod.toml` and `libshort_echo.so` sit directly inside `short-echo/`. Enable the mod under **Installed**.
+Close the game and launcher. Download **`short-echo-1.2.2-linux-x86_64.tar.gz`** from [Releases](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance/releases/tag/v1.2.2). Extract it into your configured mods directory, usually `~/.local/share/PengVIn/mods/`. Check that `mod.toml` and `libshort_echo.so` sit directly inside `short-echo/`. Enable the mod under **Installed**.
 
 ### Upgrading
 

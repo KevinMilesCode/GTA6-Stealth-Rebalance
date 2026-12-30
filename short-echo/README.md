@@ -97,7 +97,7 @@ At Kingpin Bowling, use **Visible only** to scan a guard through the counter ope
 
 ## Install and remove
 
-Once the package is published, open **Mods → Browse → Sources** and add the [official GitHub repository](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance) as a source. Choose **Install** in **Browse** and enable **Stealth Rebalance** under **Installed**. Close the game before using **Update**, disabling the mod or choosing **Remove**.
+Open **Mods → Browse → Sources** and add the [official GitHub repository](https://github.com/KevinMilesCode/GTA6-Stealth-Rebalance) as a source. Choose **Install** in **Browse** and enable **Stealth Rebalance** under **Installed**. Close the game before using **Update**, disabling the mod or choosing **Remove**.
 
 For a manual install, close PengVIn too. Back up the old `short-echo` folder outside the mods directory, then extract the package into your configured mods directory (normally `~/.local/share/PengVIn/mods/`). Confirm `short-echo/mod.toml` and `short-echo/libshort_echo.so` are together. Enable the mod under **Installed**. To roll back, move the new folder out and restore the backup with its original name. Restart after changing files.
 

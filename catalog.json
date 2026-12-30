@@ -4,11 +4,11 @@
   "mods": [
     {
       "id": "short-echo",
-      "added": "2026-12-29T00:30:05Z",
+      "added": "2026-12-30T01:57:31Z",
       "name": "Stealth Rebalance",
       "version": "1.2.2",
       "author": "KevinMilesCode",
-      "updated": "2026-12-29T00:30:05Z",
+      "updated": "2026-12-30T01:57:31Z",
       "category": "Gameplay",
       "summary": "Focus hides enemies behind solid cover. Guards can hear suppressed shots and falls, spot bodies and check on missing teammates.",
       "description": "Visible only keeps glow and aiming cues on partly exposed guards. Original and Hidden are also available. Suppressed pistols start at 14 m and other weapons at 42 m. Repeated shots reach 84 m and take up to 3 minutes to reset. Guards can hear a fall within 16 m, or 8 m across rooms. Check-in schedules vary by crew. Even a melee takedown can prompt a search. Spotting a body within 12 m, two missing teammates or a second missed reply can trigger 90 seconds of high alert. Adjust hearing, gang site reactions and the 20% suppressor damage penalty. Choose Escalate, Turn only, Preview or Observe base AI. Radio test speeds up checks and includes street gangs.",
@@ -21,8 +21,8 @@
         "repo": "KevinMilesCode/GTA6-Stealth-Rebalance",
         "tag": "v1.2.2",
         "asset": "short-echo-1.2.2-linux-x86_64.tar.gz",
-        "sha256": "e771ed00724f3fe7f814e6cf0dc3588340e6217438fc76e6973e69fb9973fd5d",
-        "size": 88465
+        "sha256": "54eae74544b28f13dd3ac4d8b0ed145578895cf91651df8e65aae5e1e6e84341",
+        "size": 88456
       }
     }
   ],
